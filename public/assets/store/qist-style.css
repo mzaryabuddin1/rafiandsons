@@ -997,7 +997,7 @@
   }
 
   .qb-slide img {
-    object-fit: cover;
+    object-fit: contain;
   }
 }
 
