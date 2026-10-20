@@ -41,12 +41,12 @@
                                 $img  = $slide['image'] ?: 'theme/images/demos/demo22/slides/' . (($i % 2) + 1) . '.jpg';
                                 ?>
                                 <a href="<?= esc($href) ?>" class="qb-slide">
-                                    <img src="<?= base_url($img) ?>" alt="<?= esc($slide['title'] ?: 'Promo') ?>" loading="<?= $i === 0 ? 'eager' : 'lazy' ?>">
+                                    <img src="<?= base_url($img) ?>" alt="<?= esc($slide['title'] ?: 'Promo') ?>" style="height:100%" loading="<?= $i === 0 ? 'eager' : 'lazy' ?>">
                                 </a>
                             <?php endforeach; ?>
                         <?php else: ?>
                             <a href="<?= site_url('shop') ?>" class="qb-slide">
-                                <img src="<?= base_url('theme/images/demos/demo22/slides/1.jpg') ?>" alt="Shop on installments">
+                                <img src="<?= base_url('theme/images/demos/demo22/slides/1.jpg') ?>" alt="Shop on installments" style="height:100%">
                             </a>
                         <?php endif; ?>
                     </div>
