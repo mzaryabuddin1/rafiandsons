@@ -38,14 +38,8 @@ $hasPriceFilter = $minPrice !== null || $maxPrice !== null;
                         </button>
                     </div>
 
-                    <?php if (! empty($search) || $hasPriceFilter || ! empty($offersOnly)): ?>
+                    <?php if (! empty($search) || $hasPriceFilter): ?>
                         <div class="qb-shop-active-filters">
-                            <?php if (! empty($offersOnly)): ?>
-                                <span class="qb-filter-chip">
-                                    Offers only
-                                    <a href="<?= shop_query_url([], ['offers']) ?>" aria-label="Clear offers filter">&times;</a>
-                                </span>
-                            <?php endif; ?>
                             <?php if (! empty($search)): ?>
                                 <span class="qb-filter-chip">
                                     Search: <?= esc($search) ?>
@@ -235,6 +229,13 @@ $hasPriceFilter = $minPrice !== null || $maxPrice !== null;
                         </select>
                     </form>
                 </div>
+
+                <?php if (! empty($offersOnly)): ?>
+                    <div class="qb-offers-bar">
+                        <span class="qb-offers-bar-label"><i class="fas fa-tags"></i> Showing offers only</span>
+                        <a href="<?= shop_query_url([], ['offers']) ?>" class="qb-offers-bar-remove">Remove <i class="fas fa-times"></i></a>
+                    </div>
+                <?php endif; ?>
 
                 <?php if (! empty($categoryNotFound)): ?>
                     <div class="qb-shop-empty">

@@ -2478,9 +2478,12 @@ body.qb-qv-open {
   text-decoration: none !important;
 }
 
+/* Same box for every mid banner; the image fills it without cropping */
 .qb-mid-banner img {
   width: 100%;
   height: auto;
+  aspect-ratio: 1600 / 684;
+  object-fit: fill;
   display: block;
 }
 
@@ -4473,4 +4476,39 @@ body.qb-shop-filters-open {
 
 @media (prefers-reduced-motion: reduce) {
   .qb-offer-badge { animation: none; }
+}
+
+/* ---- Offers-only bar on the shop page ---- */
+.qb-offers-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #d2070d, #ff5a1f, #d2070d);
+  background-size: 200% 100%;
+  color: #fff;
+  font-weight: 700;
+  animation: qb-offers-slide 3s linear infinite;
+}
+
+.qb-offers-bar-remove {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #fff;
+  color: #d2070d !important;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+@keyframes qb-offers-slide {
+  from { background-position: 200% 0; }
+  to { background-position: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qb-offers-bar { animation: none; }
 }
