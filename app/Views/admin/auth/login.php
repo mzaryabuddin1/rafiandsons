@@ -13,7 +13,7 @@
     <link href="<?= base_url('admintheme/css/plugins/toastr/toastr.min.css') ?>" rel="stylesheet">
     <link href="<?= base_url('admintheme/css/animate.css') ?>" rel="stylesheet">
     <link href="<?= base_url('admintheme/css/style.css') ?>" rel="stylesheet">
-    <link href="<?= base_url('assets/admin/admin-brand.css') ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/admin/admin-brand.css') . '?v=' . filemtime(FCPATH . 'assets/admin/admin-brand.css') ?>" rel="stylesheet">
 </head>
 <body class="gray-bg">
 <div class="middle-box text-center loginscreen animated fadeInDown">

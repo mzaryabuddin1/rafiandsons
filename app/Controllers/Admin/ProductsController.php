@@ -16,6 +16,8 @@ class ProductsController extends BaseAdminController
             'canCreate'  => $this->auth->can('products.create'),
             'canUpdate'  => $this->auth->can('products.update'),
             'canDelete'  => $this->auth->can('products.delete'),
+            'categories' => model(CategoryModel::class)->flatOptions(),
+            'vendors'    => model(VendorModel::class)->approvedOptions(),
         ]);
     }
 
@@ -63,6 +65,7 @@ class ProductsController extends BaseAdminController
             ->join('categories c', 'c.id = p.category_id', 'left')
             ->join('vendors v', 'v.id = p.vendor_id AND v.deleted_at IS NULL', 'left');
         $this->scopeArchivedBuilder($builder, 'p.deleted_at');
+        $this->applyListFilters($builder);
 
         if ($query['search'] !== '') {
             $builder->groupStart()
@@ -210,6 +213,54 @@ class ProductsController extends BaseAdminController
         }
 
         return $this->jsonSuccess('Product restored.');
+    }
+
+    private function applyListFilters($builder): void
+    {
+        $get = fn (string $key): string => trim((string) $this->request->getGet($key));
+
+        if (ctype_digit($get('category_id'))) {
+            $builder->whereIn('p.category_id', model(CategoryModel::class)->idsWithChildren((int) $get('category_id')));
+        }
+
+        if ($get('vendor_id') === 'none') {
+            $builder->where('p.vendor_id', null);
+        } elseif (ctype_digit($get('vendor_id'))) {
+            $builder->where('p.vendor_id', (int) $get('vendor_id'));
+        }
+
+        switch ($get('payment')) {
+            case 'cash':
+                $builder->where('p.cash_available', 1)->where('p.installment_available', 0);
+                break;
+            case 'installment':
+                $builder->where('p.cash_available', 0)->where('p.installment_available', 1);
+                break;
+            case 'both':
+                $builder->where('p.cash_available', 1)->where('p.installment_available', 1);
+                break;
+        }
+
+        if (in_array($get('stock_status'), ['in_stock', 'out_of_stock'], true)) {
+            $builder->where('p.stock_status', $get('stock_status'));
+        }
+
+        if (in_array($get('status'), ['0', '1'], true)) {
+            $builder->where('p.status', (int) $get('status'));
+        }
+
+        if ($get('offer') === '1') {
+            $builder->where('p.offer_percent >', 0);
+        } elseif ($get('offer') === '0') {
+            $builder->where('p.offer_percent', null);
+        }
+
+        if (is_numeric($get('min_price'))) {
+            $builder->where('p.price >=', (float) $get('min_price'));
+        }
+        if (is_numeric($get('max_price'))) {
+            $builder->where('p.price <=', (float) $get('max_price'));
+        }
     }
 
     private function validatedPayload(?int $id = null, ?array $existing = null): array

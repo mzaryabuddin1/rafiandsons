@@ -16,7 +16,7 @@
     <link href="<?= base_url('admintheme/css/plugins/sweetalert/sweetalert.css') ?>" rel="stylesheet">
     <link href="<?= base_url('admintheme/css/animate.css') ?>" rel="stylesheet">
     <link href="<?= base_url('admintheme/css/style.css') ?>" rel="stylesheet">
-    <link href="<?= base_url('assets/admin/admin-brand.css') ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/admin/admin-brand.css') . '?v=' . filemtime(FCPATH . 'assets/admin/admin-brand.css') ?>" rel="stylesheet">
     <?= $this->renderSection('styles') ?>
 </head>
 <body>
