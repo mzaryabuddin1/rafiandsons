@@ -99,7 +99,7 @@ $bankAccounts = $bankAccounts ?? [];
                         </button>
                     </form>
                 </div>
-                <aside class="col-lg-5">
+                <aside class="col-lg-5 qb-checkout-aside">
                     <div class="qb-order-summary qb-checkout-summary">
                         <h3>Order Summary</h3>
                         <ul class="qb-order-list">

@@ -4618,3 +4618,10 @@ body.qb-shop-filters-open {
   justify-self: start;
   align-self: center;
 }
+
+/* Checkout: order summary comes first when the columns stack */
+@media (max-width: 991px) {
+  .qb-checkout-aside {
+    order: -1;
+  }
+}
