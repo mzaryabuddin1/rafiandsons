@@ -16,6 +16,9 @@
             <div class="row qb-product-row">
                 <div class="col-md-6">
                     <div class="qb-gallery">
+                        <?php if (! empty($product['offer_percent'])): ?>
+                            <span class="qb-offer-badge qb-offer-badge--lg"><?= (int) $product['offer_percent'] ?>% OFF</span>
+                        <?php endif; ?>
                         <div class="qb-gallery-main">
                             <img id="qb-main-image" src="<?= base_url($images[0]) ?>" alt="<?= esc($product['name']) ?>">
                         </div>

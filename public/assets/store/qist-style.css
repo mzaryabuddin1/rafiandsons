@@ -4512,3 +4512,22 @@ body.qb-shop-filters-open {
 @media (prefers-reduced-motion: reduce) {
   .qb-offers-bar { animation: none; }
 }
+
+/* Offer badge on product detail and cart */
+.qb-gallery {
+  position: relative;
+}
+
+.qb-offer-badge--lg {
+  top: 16px;
+  left: 16px;
+  padding: 8px 18px;
+  font-size: 18px;
+}
+
+.qb-offer-badge--inline {
+  position: static;
+  display: inline-block;
+  align-self: flex-start;
+  width: fit-content;
+}

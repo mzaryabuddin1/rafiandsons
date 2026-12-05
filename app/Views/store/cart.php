@@ -83,6 +83,9 @@ foreach ($items ?? [] as $item) {
                                             <?php if (! empty($item['sku'])): ?>
                                                 <span class="qb-cart-item-sku">SKU: <?= esc($item['sku']) ?></span>
                                             <?php endif; ?>
+                                            <?php if (! empty($item['offer_percent'])): ?>
+                                                <span class="qb-offer-badge qb-offer-badge--inline"><?= (int) $item['offer_percent'] ?>% OFF</span>
+                                            <?php endif; ?>
                                             <?php if ($isInstallment): ?>
                                                 <span class="qb-cart-tag qb-cart-tag--inst">Installment</span>
                                             <?php else: ?>

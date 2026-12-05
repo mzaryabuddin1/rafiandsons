@@ -27,6 +27,7 @@ class CartController extends BaseStoreController
                 $items[$key]['cash_available'] = (int) ($product['cash_available'] ?? 1);
                 $items[$key]['installment_available'] = (int) ($product['installment_available'] ?? 0);
                 $items[$key]['compare_price'] = $product['compare_price'] ?? null;
+                $items[$key]['offer_percent'] = $product['offer_percent'] ?? null;
                 if (! isset($items[$key]['cash_price'])) {
                     $items[$key]['cash_price'] = (float) $product['price'];
                 }
