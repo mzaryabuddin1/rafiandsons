@@ -317,6 +317,13 @@ window.StoreApp = (function ($) {
 
   $(document).on('change', 'input[name="qv_payment_type"]', syncQvPaymentUI);
 
+  // - / + buttons beside the quantity on the product page and quick view
+  $(document).on('click', '.js-qty-step', function () {
+    var $input = $(this).siblings('input');
+    var qty = (parseInt($input.val(), 10) || 1) + Number($(this).data('step'));
+    $input.val(Math.max(Number($input.attr('min')), Math.min(Number($input.attr('max')), qty)));
+  });
+
   $(document).on('change', 'input[name="qv_installment_plan_id"]', function () {
     $('#qb-qv-plans .qb-plan-card').removeClass('is-active');
     $(this).closest('.qb-plan-card').addClass('is-active');

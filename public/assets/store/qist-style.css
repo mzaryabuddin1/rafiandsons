@@ -4575,3 +4575,39 @@ body.qb-shop-filters-open {
     padding: 12px 10px;
   }
 }
+
+/* Quantity stepper next to Add to Cart */
+.qb-buy-qty {
+  border: 2px solid var(--qb-border);
+}
+
+.qb-buy-qty .qb-qty-btn {
+  width: 44px;
+  height: 44px;
+  background: #f1f3f5;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.qb-buy-qty .qb-qty-input {
+  width: 56px;
+  height: 44px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #111;
+  background: #fff;
+}
+
+@media (max-width: 767px) {
+  .qb-buy-row .qb-buy-qty {
+    flex: 1 1 100%;
+  }
+
+  .qb-buy-qty .qb-qty-btn {
+    width: 60px;
+  }
+
+  .qb-buy-qty .qb-qty-input {
+    flex: 1;
+  }
+}

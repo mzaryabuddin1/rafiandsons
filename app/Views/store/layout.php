@@ -68,7 +68,11 @@
                 <div class="qb-plan-cards" id="qb-qv-plans"></div>
             </div>
             <div class="qb-buy-row" id="qb-qv-buy-row">
-                <input class="qb-qty" type="number" min="1" max="10" value="1" id="qb-qv-qty">
+                <div class="qb-qty-stepper qb-buy-qty">
+                    <button type="button" class="qb-qty-btn js-qty-step" data-step="-1" aria-label="Decrease quantity">&minus;</button>
+                    <input class="qb-qty-input" type="number" min="1" max="10" value="1" id="qb-qv-qty" aria-label="Quantity" readonly>
+                    <button type="button" class="qb-qty-btn js-qty-step" data-step="1" aria-label="Increase quantity">+</button>
+                </div>
                 <button type="button" class="qb-btn qb-btn-primary" id="qb-qv-add">Add to Cart</button>
                 <a href="#" class="qb-btn qb-btn-outline" id="qb-qv-details">View Details</a>
             </div>

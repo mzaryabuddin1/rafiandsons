@@ -129,7 +129,11 @@
                         <?php endif; ?>
 
                         <div class="qb-buy-row">
-                            <input class="qb-qty" type="number" min="1" max="10" value="1" id="product-qty">
+                            <div class="qb-qty-stepper qb-buy-qty">
+                                <button type="button" class="qb-qty-btn js-qty-step" data-step="-1" aria-label="Decrease quantity">&minus;</button>
+                                <input class="qb-qty-input" type="number" min="1" max="10" value="1" id="product-qty" aria-label="Quantity" readonly>
+                                <button type="button" class="qb-qty-btn js-qty-step" data-step="1" aria-label="Increase quantity">+</button>
+                            </div>
                             <button type="button" class="qb-btn qb-btn-primary js-add-cart" data-product-id="<?= (int) $product['id'] ?>">
                                 <i class="d-icon-bag"></i> Add to Cart
                             </button>
