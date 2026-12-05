@@ -4611,3 +4611,10 @@ body.qb-shop-filters-open {
     flex: 1;
   }
 }
+
+/* Cart quantity: border hugs the buttons instead of stretching across the column */
+.qb-cart-item-qty .qb-qty-stepper {
+  width: fit-content;
+  justify-self: start;
+  align-self: center;
+}
