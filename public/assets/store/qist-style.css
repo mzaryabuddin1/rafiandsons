@@ -3558,6 +3558,7 @@ body.qb-shop-filters-open {
 
 /* Checkout */
 .qb-checkout-summary .qb-checkout-item {
+  display: block; /* head and details stack; .qb-order-list li is a flex row */
   padding: 12px 0;
   border-bottom: 1px solid var(--qb-border, #eee);
 }
@@ -3567,6 +3568,10 @@ body.qb-shop-filters-open {
   justify-content: space-between;
   gap: 12px;
   font-size: 14px;
+}
+
+.qb-checkout-item-head strong {
+  white-space: nowrap;
 }
 
 .qb-checkout-item-detail {
