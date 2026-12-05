@@ -4,14 +4,7 @@
     <div class="col-lg-8"><h2>Products</h2></div>
     <div class="col-lg-4 text-right"><?php if (!empty($canCreate)): ?><a href="<?= admin_url('products/create') ?>" class="btn btn-primary"><i class="fa fa-plus"></i> Add Product</a><?php endif; ?></div>
 </div>
-<div class="ibox"><div class="ibox-title"><h5>Product List</h5><div class="ibox-tools">
-<div class="btn-group m-r-sm">
-  <button type="button" class="btn btn-sm btn-primary" id="btn-view-active">Active</button>
-  <button type="button" class="btn btn-sm btn-white" id="btn-view-archived">Archived</button>
-</div>
-<input type="text" id="search" class="form-control form-control-sm" placeholder="Search..." style="width:220px;display:inline-block;margin-right:8px;">
-<button type="button" class="btn btn-sm btn-white" id="btn-export-csv"><i class="fa fa-download"></i> Export CSV</button>
-</div></div>
+<div class="ibox"><div class="ibox-title"><h5>Filters</h5></div>
 <div class="ibox-content">
 <div class="row" id="product-filters">
   <div class="col-lg-3 col-sm-6 form-group"><label>Category</label><select class="form-control form-control-sm" data-filter="category_id"><option value="">All categories</option><?php foreach ($categories as $c): ?><option value="<?= (int) $c['id'] ?>"><?= esc($c['label']) ?></option><?php endforeach; ?></select></div>
@@ -24,7 +17,16 @@
   <div class="col-lg-2 col-sm-6 form-group"><label>Max Price</label><input type="number" min="0" class="form-control form-control-sm" data-filter="max_price"></div>
   <div class="col-lg-2 col-sm-12 form-group"><label class="d-block">&nbsp;</label><button type="button" class="btn btn-sm btn-white" id="btn-clear-filters"><i class="fa fa-times"></i> Clear filters</button></div>
 </div>
-<div class="table-responsive"><table class="table table-striped table-bordered" id="data-table"><thead><tr><th>ID</th><th>Image</th><th>Name</th><th>SKU</th><th>Category</th><th>Vendor</th><th>Price</th><th>Payment</th><th>Stock</th><th>Status</th><th width="140">Actions</th></tr></thead><tbody></tbody></table></div>
+</div></div>
+<div class="ibox"><div class="ibox-title"><h5>Product List</h5><div class="ibox-tools">
+<div class="btn-group m-r-sm">
+  <button type="button" class="btn btn-sm btn-primary" id="btn-view-active">Active</button>
+  <button type="button" class="btn btn-sm btn-white" id="btn-view-archived">Archived</button>
+</div>
+<input type="text" id="search" class="form-control form-control-sm" placeholder="Search..." style="width:220px;display:inline-block;margin-right:8px;">
+<button type="button" class="btn btn-sm btn-white" id="btn-export-csv"><i class="fa fa-download"></i> Export CSV</button>
+</div></div>
+<div class="ibox-content"><div class="table-responsive"><table class="table table-striped table-bordered" id="data-table"><thead><tr><th>ID</th><th>Image</th><th>Name</th><th>SKU</th><th>Category</th><th>Vendor</th><th>Price</th><th>Payment</th><th>Stock</th><th>Status</th><th width="140">Actions</th></tr></thead><tbody></tbody></table></div>
 <div class="row admin-table-footer">
   <div class="col-sm-6"><div class="admin-table-info text-muted" id="table-info"></div></div>
   <div class="col-sm-6 text-right"><div class="admin-table-pager" id="table-pager"></div></div>
