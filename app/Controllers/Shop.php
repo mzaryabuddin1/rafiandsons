@@ -29,6 +29,10 @@ class Shop extends BaseStoreController
         $loadedCount    = count($products);
         $pageTitle      = 'Shop';
 
+        if ($filters['offers']) {
+            $pageTitle = 'Offers';
+        }
+
         if ($filters['search'] !== '') {
             $pageTitle = 'Search: ' . $filters['search'];
         } elseif ($activeCategory) {
@@ -37,7 +41,8 @@ class Shop extends BaseStoreController
 
         return $this->storeView('shop', [
             'pageTitle'        => $pageTitle,
-            'activeMenu'       => 'shop',
+            'activeMenu'       => $filters['offers'] ? 'offers' : 'shop',
+            'offersOnly'       => $filters['offers'],
             'products'         => $products,
             'totalProducts'    => $totalProducts,
             'loadedCount'      => $loadedCount,
@@ -125,6 +130,7 @@ class Shop extends BaseStoreController
             'sort'          => (string) $this->request->getGet('sort'),
             'min_price'     => $minPrice,
             'max_price'     => $maxPrice,
+            'offers'        => (string) $this->request->getGet('offers') === '1',
         ];
     }
 
@@ -155,6 +161,10 @@ class Shop extends BaseStoreController
             } elseif ($categoryNotFound) {
                 $builder->where('p.id', 0);
             }
+        }
+
+        if ($filters['offers']) {
+            $builder->where('p.offer_percent >', 0);
         }
 
         if ($filters['search'] !== '') {

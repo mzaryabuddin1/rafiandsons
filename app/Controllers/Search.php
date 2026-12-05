@@ -11,6 +11,7 @@ class Search extends BaseStoreController
         $params = array_filter([
             'q'        => trim((string) $this->request->getGet('q')),
             'category' => trim((string) $this->request->getGet('category')),
+            'offers'   => $this->request->getGet('offers') === '1' ? '1' : '',
         ], static fn ($v) => $v !== '');
 
         $url = site_url('shop') . ($params !== [] ? '?' . http_build_query($params) : '');

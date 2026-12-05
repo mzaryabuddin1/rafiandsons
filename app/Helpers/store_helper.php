@@ -121,6 +121,7 @@ if (! function_exists('shop_query_url')) {
             'sort'      => (string) $request->getGet('sort'),
             'min_price' => trim((string) $request->getGet('min_price')),
             'max_price' => trim((string) $request->getGet('max_price')),
+            'offers'    => $request->getGet('offers') === '1' ? '1' : '',
         ];
 
         foreach ($remove as $key) {

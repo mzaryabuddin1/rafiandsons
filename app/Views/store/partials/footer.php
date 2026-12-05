@@ -9,8 +9,8 @@ $address = $settings['contact_address'] ?? '';
         <div class="footer-top">
             <div class="row align-items-center">
                 <div class="col-lg-3">
-                    <a href="<?= site_url('home') ?>" class="logo-footer">
-                        <img src="<?= base_url('assets/images/logo-footer.png') ?>" alt="<?= esc($siteName) ?>" width="420" height="80" style="height:64px;width:auto;max-width:min(420px,100%);display:block;object-fit:contain;">
+                    <a href="<?= site_url('home') ?>" class="logo-footer qb-footer-logo">
+                        <img src="<?= base_url('assets/images/logo-nr.png') ?>" alt="<?= esc($siteName) ?>" width="1040" height="300">
                     </a>
                 </div>
                 <div class="col-lg-9">

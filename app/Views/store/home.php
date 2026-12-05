@@ -195,12 +195,6 @@
                         <div class="col-md-6">
                             <a href="<?= esc($midHref) ?>" class="qb-mid-banner" style="background-color:<?= esc($midBg) ?>">
                                 <img src="<?= base_url($midImg) ?>" alt="<?= esc($mid['title']) ?>">
-                                <div class="qb-mid-banner-text">
-                                    <h3><?= esc($mid['title']) ?></h3>
-                                    <?php if (! empty($mid['description'])): ?>
-                                        <p><?= esc($mid['description']) ?></p>
-                                    <?php endif; ?>
-                                </div>
                             </a>
                         </div>
                     <?php endforeach; ?>

@@ -38,8 +38,14 @@ $hasPriceFilter = $minPrice !== null || $maxPrice !== null;
                         </button>
                     </div>
 
-                    <?php if (! empty($search) || $hasPriceFilter): ?>
+                    <?php if (! empty($search) || $hasPriceFilter || ! empty($offersOnly)): ?>
                         <div class="qb-shop-active-filters">
+                            <?php if (! empty($offersOnly)): ?>
+                                <span class="qb-filter-chip">
+                                    Offers only
+                                    <a href="<?= shop_query_url([], ['offers']) ?>" aria-label="Clear offers filter">&times;</a>
+                                </span>
+                            <?php endif; ?>
                             <?php if (! empty($search)): ?>
                                 <span class="qb-filter-chip">
                                     Search: <?= esc($search) ?>
@@ -65,6 +71,9 @@ $hasPriceFilter = $minPrice !== null || $maxPrice !== null;
                         </button>
                         <div class="qb-filter-block-body">
                             <form action="<?= site_url('search') ?>" method="get" class="qb-sidebar-search">
+                                <?php if (! empty($offersOnly)): ?>
+                                    <input type="hidden" name="offers" value="1">
+                                <?php endif; ?>
                                 <?php if (! empty($activeCategory)): ?>
                                     <input type="hidden" name="category" value="<?= esc($activeCategory['slug']) ?>">
                                 <?php endif; ?>
@@ -133,6 +142,9 @@ $hasPriceFilter = $minPrice !== null || $maxPrice !== null;
                         </button>
                         <div class="qb-filter-block-body">
                             <form method="get" action="<?= site_url('shop') ?>" class="qb-price-filter" id="qb-price-filter">
+                                <?php if (! empty($offersOnly)): ?>
+                                    <input type="hidden" name="offers" value="1">
+                                <?php endif; ?>
                                 <?php if (! empty($activeCategory)): ?>
                                     <input type="hidden" name="category" value="<?= esc($activeCategory['slug']) ?>">
                                 <?php endif; ?>
@@ -199,6 +211,9 @@ $hasPriceFilter = $minPrice !== null || $maxPrice !== null;
                         <?php endif; ?>
                     </div>
                     <form method="get" action="<?= site_url('shop') ?>" class="qb-shop-sort">
+                        <?php if (! empty($offersOnly)): ?>
+                            <input type="hidden" name="offers" value="1">
+                        <?php endif; ?>
                         <?php if (! empty($activeCategory)): ?>
                             <input type="hidden" name="category" value="<?= esc($activeCategory['slug']) ?>">
                         <?php endif; ?>
@@ -229,7 +244,7 @@ $hasPriceFilter = $minPrice !== null || $maxPrice !== null;
                 <?php elseif (empty($products)): ?>
                     <div class="qb-shop-empty">
                         <p>No products found<?= ! empty($search) ? ' for "' . esc($search) . '"' : '' ?>.</p>
-                        <a href="<?= shop_query_url([], ['category', 'q', 'min_price', 'max_price']) ?>" class="qb-btn qb-btn-primary">Clear filters</a>
+                        <a href="<?= shop_query_url([], ['category', 'q', 'min_price', 'max_price', 'offers']) ?>" class="qb-btn qb-btn-primary">Clear filters</a>
                     </div>
                 <?php else: ?>
                     <div

@@ -168,3 +168,16 @@ body.mini-navbar .logo-element .admin-logo-mini {
 .ibox-tools .btn-white {
   vertical-align: top;
 }
+
+/* Logo has a white background: give it a rounded card */
+.admin-logo,
+.admin-login-logo {
+  background: #fff;
+  border-radius: 12px;
+  padding: 6px 8px;
+}
+
+.admin-logo-mini {
+  border-radius: 50%;
+  height: 40px;
+}

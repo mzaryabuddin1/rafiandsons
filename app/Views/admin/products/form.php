@@ -123,6 +123,7 @@
                 <div class="col-md-3"><div class="form-group"><label>SKU</label><input class="form-control" name="sku" id="f-sku"></div></div>
                 <div class="col-md-3"><div class="form-group"><label>Price (Cash) *</label><input type="number" step="0.01" min="0" class="form-control" name="price" id="f-price" placeholder="e.g. 50000" required></div></div>
                 <div class="col-md-3"><div class="form-group"><label>Compare Price</label><input type="number" step="0.01" min="0" class="form-control" name="compare_price" id="f-compare-price" placeholder="Original / MRP"></div></div>
+                <div class="col-md-3"><div class="form-group"><label>Offer % (1-99)</label><input type="number" step="1" min="1" max="99" class="form-control" name="offer_percent" id="f-offer" placeholder="Leave empty for no offer"></div></div>
             </div>
             <div class="row">
                 <div class="col-md-4"><div class="form-group"><label>Category</label><select class="form-control" name="category_id" id="f-category"><option value="">Select</option><?php foreach ($categories as $c): ?><option value="<?= $c['id'] ?>"><?= esc($c['label']) ?></option><?php endforeach; ?></select></div></div>
@@ -310,6 +311,13 @@ function validateProductForm(){
         }
     }
 
+    var offerRaw=$.trim($('#f-offer').val());
+    if(offerRaw!=='' && !/^([1-9]|[1-9][0-9])$/.test(offerRaw)){
+        AdminApp.toast('error','Offer must be a whole number from 1 to 99.');
+        $('#f-offer').focus();
+        return false;
+    }
+
     if($('#f-installment').val()==='1'){
         if($('#plans-body .plan-row').length < 1){
             AdminApp.toast('error','Add at least one installment plan, or set Installment to Not Available.');
@@ -354,6 +362,7 @@ function fillProductForm(r){
     $('#f-sku').val(r.sku);
     $('#f-price').val(r.price);
     $('#f-compare-price').val(r.compare_price||'');
+    $('#f-offer').val(r.offer_percent||'');
     $('#f-category').val(r.category_id||'');
     $('#f-vendor').val(r.vendor_id||'');
     $('#f-stock').val(r.stock_status);

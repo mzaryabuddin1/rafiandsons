@@ -8,7 +8,7 @@ $menu = $activeMenu ?? '';
         <ul class="nav metismenu" id="side-menu">
             <li class="nav-header">
                 <div class="dropdown profile-element">
-                    <img src="<?= base_url('assets/admin/rafi-and-sons-logo.png') ?>" alt="Rafi &amp; Sons" class="admin-logo">
+                    <img src="<?= base_url('assets/images/logo-nr.png') ?>" alt="Rafi &amp; Sons" class="admin-logo">
                     <div class="sidebar-brand">
                         Vendor Panel
                         <small><?= esc($user['business_name'] ?? 'Vendor') ?></small>
@@ -22,7 +22,7 @@ $menu = $activeMenu ?? '';
                     </ul>
                 </div>
                 <div class="logo-element">
-                    <img src="<?= base_url('assets/admin/rafi-and-sons-logo.png') ?>" alt="Rafi &amp; Sons" class="admin-logo-mini">
+                    <img src="<?= base_url('assets/images/logo-nr-mark.png') ?>" alt="Rafi &amp; Sons" class="admin-logo-mini">
                 </div>
             </li>
 

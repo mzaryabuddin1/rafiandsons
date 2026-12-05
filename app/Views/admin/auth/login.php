@@ -19,7 +19,7 @@
 <div class="middle-box text-center loginscreen animated fadeInDown">
     <div>
         <div>
-            <img src="<?= base_url('assets/admin/rafi-and-sons-logo.png') ?>" alt="Rafi &amp; Sons" class="admin-login-logo">
+            <img src="<?= base_url('assets/images/logo-nr.png') ?>" alt="Rafi &amp; Sons" class="admin-login-logo">
         </div>
         <h3>Rafi &amp; Sons Admin</h3>
         <p>Sign in to manage products, installments, and orders.</p>

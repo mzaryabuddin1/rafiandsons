@@ -15,7 +15,7 @@ $avatarUrl = $isLoggedIn ? $storeAuth->profileImageUrl($storeCustomer) : '';
         <div class="container">
             <div class="qb-header-row">
                 <a href="<?= site_url('home') ?>" class="qb-logo">
-                    <img src="<?= base_url('assets/images/logo.png') ?>" alt="<?= esc($siteName) ?>">
+                    <img src="<?= base_url('assets/images/logo-nr.png') ?>" alt="<?= esc($siteName) ?>">
                 </a>
 
                 <form action="<?= site_url('search') ?>" method="get" class="qb-search-form" id="qb-search-form" role="search">
@@ -121,6 +121,7 @@ $avatarUrl = $isLoggedIn ? $storeAuth->profileImageUrl($storeCustomer) : '';
                 <ul class="qb-nav-list">
                     <li class="<?= $menu === 'home' ? 'active' : '' ?>"><a href="<?= site_url('home') ?>">Home</a></li>
                     <li class="<?= $menu === 'shop' ? 'active' : '' ?>"><a href="<?= site_url('shop') ?>">Shop</a></li>
+                    <li class="<?= $menu === 'offers' ? 'active' : '' ?>"><a href="<?= site_url('shop?offers=1') ?>">Offers</a></li>
                     <li class="has-submenu">
                         <a href="#">Pages <i class="fas fa-chevron-down"></i></a>
                         <ul class="qb-submenu">
@@ -174,6 +175,7 @@ $avatarUrl = $isLoggedIn ? $storeAuth->profileImageUrl($storeCustomer) : '';
                     <?php endforeach; ?>
                 </ul>
             </li>
+            <li><a href="<?= site_url('shop?offers=1') ?>">Offers</a></li>
             <li><a href="<?= site_url('installment-terms') ?>">Payment Method</a></li>
             <li><a href="<?= site_url('about') ?>">About</a></li>
             <li><a href="<?= site_url('faq') ?>">FAQ</a></li>

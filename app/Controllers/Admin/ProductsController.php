@@ -282,6 +282,12 @@ class ProductsController extends BaseAdminController
             $comparePrice = null;
         }
 
+        $offerRaw = trim((string) $this->request->getPost('offer_percent'));
+        if ($offerRaw !== '' && (! ctype_digit($offerRaw) || (int) $offerRaw < 1 || (int) $offerRaw > 99)) {
+            return ['error' => 'Offer must be a whole number from 1 to 99.'];
+        }
+        $offerPercent = $offerRaw !== '' ? (int) $offerRaw : null;
+
         $plansRaw = $this->request->getPost('plans');
         $plans = [];
         if (is_array($plansRaw)) {
@@ -338,6 +344,7 @@ class ProductsController extends BaseAdminController
                 'sku'                   => $this->request->getPost('sku'),
                 'price'                 => $price,
                 'compare_price'         => $comparePrice,
+                'offer_percent'         => $offerPercent,
                 'images'                => json_encode(array_values($images)),
                 'description'           => $this->request->getPost('description'),
                 'stock_status'          => $this->request->getPost('stock_status') === 'out_of_stock' ? 'out_of_stock' : 'in_stock',

@@ -11,9 +11,13 @@ $cashAvailable = (int) ($product['cash_available'] ?? 1) === 1;
 $installmentAvailable = (int) ($product['installment_available'] ?? 0) === 1;
 $bothModes = $cashAvailable && $installmentAvailable && $advance !== null;
 $openQuickForCart = $bothModes;
+$offerPercent = (int) ($product['offer_percent'] ?? 0);
 ?>
 <div class="qb-product-card" data-slug="<?= esc($product['slug']) ?>">
     <div class="qb-product-media-wrap">
+        <?php if ($offerPercent > 0): ?>
+            <span class="qb-offer-badge"><?= $offerPercent ?>% OFF</span>
+        <?php endif; ?>
         <a href="<?= $url ?>" class="qb-product-media">
             <img src="<?= base_url($img) ?>" alt="<?= esc($product['name']) ?>" loading="lazy">
         </a>
